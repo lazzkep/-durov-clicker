@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#11131b">
+<title>ДУРОВ КЛИКЕР С ПАВЛОМ ДУРОВЫМ</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+:root{--bg:#11131b;--panel:#1b1f2c;--panel2:#242a3a;--text:#f5f6fb;--muted:#a9b0c3;--blue:#5c8dff;--gold:#ffd166;--green:#57d69a;--red:#ff647c}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 50% -10%,#293653 0,#11131b 45%);color:var(--text);font-family:system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}
+main{width:min(100%,520px);margin:auto;padding:16px 14px 30px}
+header{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+h1{font-size:20px;letter-spacing:1.5px;margin:0;font-weight:900} .tag{font-size:11px;color:#c5d3ff;background:#293957;padding:6px 9px;border-radius:20px}
+.balance{background:linear-gradient(135deg,#242d42,#1a2030);border:1px solid #394663;border-radius:18px;padding:13px 16px;text-align:center;margin-bottom:13px}
+.balance small{color:var(--muted);font-size:12px}.coins{font-size:32px;font-weight:900;color:var(--gold);line-height:1.2}
+.tabs{display:flex;gap:8px;margin:12px 0;overflow-x:auto}.tabs .tab{white-space:nowrap;min-width:0}.tab{flex:1;background:var(--panel);border:1px solid #30384c;color:var(--muted);padding:11px;border-radius:12px;font-weight:800}.tab.active{background:#30456b;color:white;border-color:#5b83ca}
+.screen{display:none}.screen.active{display:block}
+.hero{background:linear-gradient(160deg,#222b3d,#191e2a);border:1px solid #354159;border-radius:22px;padding:15px;text-align:center;overflow:hidden}
+.mood{font-weight:800;color:var(--green);min-height:25px}.portrait-wrap{position:relative;width:min(70vw,260px);height:min(70vw,260px);margin:8px auto 10px}
+.portrait{width:100%;height:100%;border-radius:50%;border:5px solid #7188b6;box-shadow:0 12px 35px #0008;object-fit:cover;display:grid;place-items:center;background:radial-gradient(circle at 50% 30%,#e0b99a,#8e695c 70%,#4c4655);font-size:112px;user-select:none;touch-action:manipulation;cursor:pointer;transition:transform .08s}
+.portrait:active{transform:scale(.94)}.portrait svg{width:100%;height:100%}
+.tap-hint{font-size:12px;color:var(--muted);margin:4px 0 10px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:8px}.stat{background:#111723;border-radius:12px;padding:9px}.stat b{display:block;font-size:17px}.stat span{font-size:11px;color:var(--muted)}
+.progress{height:9px;background:#101521;border-radius:9px;overflow:hidden;margin-top:8px}.bar{height:100%;width:0;background:linear-gradient(90deg,#ff9c6e,#ff647c);transition:width .15s}
+.section-title{font-size:17px;font-weight:900;margin:2px 0 10px}
+.card{background:var(--panel);border:1px solid #30384c;border-radius:16px;padding:13px;margin-bottom:10px}
+.up-row{display:flex;justify-content:space-between;align-items:center;gap:12px}.up-row p{margin:3px 0 0;color:var(--muted);font-size:12px}
+button{font:inherit;cursor:pointer}.buy{background:var(--blue);color:white;border:0;border-radius:11px;padding:10px 12px;font-weight:900;min-width:100px}.buy:disabled{opacity:.35;cursor:not-allowed}
+.note{font-size:11px;color:var(--muted);line-height:1.45}
+.wheel-box{background:var(--panel);border:1px solid #30384c;border-radius:18px;padding:14px;text-align:center}
+.wheel{width:250px;height:250px;max-width:75vw;max-height:75vw;margin:12px auto;position:relative;border-radius:50%;border:7px solid #d5d9e6;overflow:hidden;box-shadow:0 8px 24px #0007;transition:transform 3.2s cubic-bezier(.12,.75,.15,1)}
+.wheel:after{content:"";position:absolute;inset:40%;background:#151a26;border:4px solid #e8ebf3;border-radius:50%;z-index:3}
+.pointer{width:0;height:0;border-left:13px solid transparent;border-right:13px solid transparent;border-top:25px solid white;margin:-7px auto 0;position:relative;z-index:5;filter:drop-shadow(0 3px 2px #0008)}
+.wheel-label{position:absolute;color:#fff;font-size:12px;font-weight:900;text-shadow:0 1px 3px #000;z-index:2;left:50%;top:50%;transform-origin:0 0}
+.stake-row{display:flex;gap:8px;margin:12px 0}.stake-row input{min-width:0;flex:1;background:#111723;border:1px solid #39445b;border-radius:10px;color:white;padding:11px;font-size:16px}
+.result{min-height:24px;font-weight:800;margin:8px 0}.small-btn{background:#39445b;color:#fff;border:0;border-radius:9px;padding:8px 10px;font-weight:700}
+.footer{text-align:center;color:#768097;font-size:10px;margin-top:16px}
+.float{position:absolute;color:#ffe08a;font-weight:1000;font-size:22px;pointer-events:none;animation:float .75s ease-out forwards;text-shadow:0 2px 5px #000}
+@keyframes float{to{transform:translateY(-65px);opacity:0}}
+@media(max-width:360px){h1{font-size:18px}.portrait-wrap{width:220px;height:220px}.portrait{font-size:90px}}
+</style>
+</head>
+<body>
+<main>
+<header><h1>ДУРОВ КЛИКЕР</h1><span class="tag">MINI GAME • DEMO</span></header>
+<div class="balance"><small>ТВОИ МОНЕТЫ</small><div class="coins" id="coins">0</div><small id="perclick">+1 за клик</small></div>
+<nav class="tabs"><button class="tab active" data-tab="click">Кликер</button><button class="tab" data-tab="upgrades">Улучшения</button><button class="tab" data-tab="autoclicker">Авто</button><button class="tab" data-tab="upgrader">Upgrader</button></nav>
+<section class="screen active" id="click">
+ <div class="hero">
+  <div class="mood" id="mood">Павел доволен 🤝</div>
+  <div class="portrait-wrap" id="portraitWrap">
+   <div class="portrait" id="portrait" role="button" aria-label="Нажми на Павла">
+    <svg viewBox="0 0 260 260" aria-hidden="true">
+     <defs>
+      <radialGradient id="skin" cx="42%" cy="30%"><stop stop-color="#f2d0b4"/><stop offset="1" stop-color="#b98269"/></radialGradient>
+      <linearGradient id="suit" x2="0" y2="1"><stop stop-color="#40516f"/><stop offset="1" stop-color="#172237"/></linearGradient>
+     </defs>
+     <circle cx="130" cy="130" r="127" fill="#26354d"/>
+     <path d="M25 260 Q35 190 90 181 L170 181 Q225 190 235 260Z" fill="url(#suit)"/>
+     <path d="M105 174 L130 210 L155 174" fill="#f2f3f7"/>
+     <path d="M83 94 Q83 39 130 36 Q177 39 177 94 L170 153 Q160 185 130 188 Q100 185 90 153Z" fill="url(#skin)"/>
+     <path d="M83 91 Q80 31 130 28 Q180 31 177 91 Q164 68 148 66 Q118 80 83 91Z" fill="#d9c9b9"/>
+     <path d="M98 112 Q110 106 120 112 M140 112 Q150 106 162 112" fill="none" stroke="#51413a" stroke-width="4" stroke-linecap="round"/>
+     <ellipse cx="110" cy="124" rx="4" ry="3" fill="#292c35"/><ellipse cx="151" cy="124" rx="4" ry="3" fill="#292c35"/>
+     <path d="M130 126 L124 145 L135 147" fill="none" stroke="#956b58" stroke-width="3" stroke-linecap="round"/>
+     <path d="M115 160 Q130 165 145 160" fill="none" stroke="#8a5148" stroke-width="3" stroke-linecap="round"/>
+     <path d="M89 96 Q100 78 122 73 M171 96 Q160 78 138 73" fill="none" stroke="#d9c9b9" stroke-width="4"/>
+   </svg>   </div>
+  </div>
+  <div class="tap-hint">НАЖИМАЙ НА ПАВЛА, ЧТОБЫ ЗАРАБАТЫВАТЬ МОНЕТЫ</div>
+  <div class="stats">
+   <div class="stat"><b id="clicks">0</b><span>Всего нажатий</span></div>
+   <div class="stat"><b id="level">1</b><span>Уровень клика</span></div>
+  </div>
+  <div style="text-align:left;margin-top:12px;font-size:11px;color:#b9c1d2">До недовольства: <b id="toMood">500</b> нажатий</div>
+  <div class="progress"><div class="bar" id="moodBar"></div></div>
+ </div>
+</section>
+<section class="screen" id="upgrades">
+ <div class="section-title">Улучшения клика</div>
+ <div class="card"><div class="up-row"><div><b>Сила нажатия</b><p id="nextInfo">Следующий уровень: +2 монеты за клик</p></div><button class="buy" id="buyUpgrade">Купить · 500</button></div></div>
+ <div class="card"><b>Таблица уровней</b><p class="note">Каждое улучшение увеличивает доход за клик: 1 → 2 → 4 → 16 → 64 → 256, далее ×4. Стоимость: 500, 2 000, 10 000, 50 000 и далее ×5.</p></div>
+ <div class="card"><b>Совет</b><p class="note">Сначала накопи монеты кликами. Когда хватит — купи улучшение, чтобы быстрее копить на следующее.</p></div>
+</section>
+<section class="screen" id="autoclicker">
+ <div class="section-title">🤖 АВТОКЛИКЕР</div>
+ <div class="card">
+  <div class="up-row"><div><b>Автокликер</b><p>Покупка навсегда за 1 000 000 монет</p></div><button class="buy" id="buyAuto">Купить · 1M</button></div>
+  <p class="note" id="autoStatus">Пока не куплен. После покупки выбери скорость кликов в секунду.</p>
+ </div>
+ <div class="card">
+  <div class="up-row"><b>Скорость автокликера</b><b id="cpsLabel">1 клик/сек</b></div>
+  <input id="cps" type="range" min="1" max="20" value="1" step="1" style="width:100%;margin:14px 0" disabled>
+  <div class="note">Настройка от 1 до 20 кликов в секунду. Автокликер начисляет монеты по текущей силе клика.</div>
+ </div>
+</section>
+<section class="screen" id="upgrader">
+ <div class="section-title">🎯 UPGRADER</div>
+ <div class="wheel-box">
+  <div class="note">Поставь игровые монеты и крути колесо. Попади в цвет — получи выплату. Это только игровая валюта, без покупок за реальные деньги.</div>
+  <div class="pointer"></div>
+  <div class="wheel" id="wheel">
+   <svg viewBox="0 0 250 250" width="100%" height="100%">
+    <path d="M125 125 L125 0 A125 125 0 0 1 125 250 Z" fill="#e45b6a"/>
+    <path d="M125 125 L125 250 A125 125 0 0 1 6.25 163.6 Z" fill="#4b86e8"/>
+    <path d="M125 125 L6.25 163.6 A125 125 0 0 1 86.1 2.4 Z" fill="#8b65d8"/>
+    <path d="M125 125 L86.1 2.4 A125 125 0 0 1 125 0 Z" fill="#d4a83f"/>
+    <g fill="white" font-size="13" font-weight="bold" text-anchor="middle"><text x="205" y="125">50%</text><text x="60" y="205">30%</text><text x="42" y="70">15%</text><text x="110" y="27">5%</text></g>
+   </svg>
+  </div>
+  <div class="note">Красный 50% · ×2 &nbsp; Синий 30% · ×3<br>Фиолетовый 15% · ×5 · Золотой 5% · ×10</div>
+  <div class="stake-row"><input id="stake" type="number" min="1" step="1" value="100" inputmode="numeric" aria-label="Ставка в монетах"><button class="buy" id="spin">Крутить</button></div>
+  <div class="result" id="result">Выбери ставку и испытай удачу!</div>
+ </div>
+</section>
+<div class="footer">Telegram Mini App • Прогресс хранится на этом устройстве в браузерном хранилище.</div>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+let coins=0, clicks=0, level=0, spinning=false, moodUntil=0;
+let autoOwned=false, cps=1, autoAccumulator=0;
+try {
+ const saved=JSON.parse(localStorage.getItem('durovClickerSave')||'null');
+ if(saved){coins=Math.max(0,Number(saved.coins)||0);clicks=Math.max(0,Number(saved.clicks)||0);level=Math.max(0,Number(saved.level)||0);autoOwned=!!saved.autoOwned;cps=Math.min(20,Math.max(1,Number(saved.cps)||1));}
+} catch(e) {}
+function saveGame(){
+ try{localStorage.setItem('durovClickerSave',JSON.stringify({coins,clicks,level,autoOwned,cps}));}catch(e){}
+}
+function earnOneClick(){
+ clicks++;coins+=valueAt(level);
+ if(clicks%500===0)moodUntil=clicks+50;
+}
+const values=[1,2,4,16,64,256];
+const costs=[500,2000,10000,50000,250000,1250000];
+const valueAt=i=>i<values.length?values[i]:256*Math.pow(4,i-5);
+const costAt=i=>i<costs.length?costs[i]:1250000*Math.pow(5,i-5);
+function fmt(n){return Math.floor(n).toLocaleString('ru-RU')}
+function update(){
+ $('coins').textContent=fmt(coins);$('clicks').textContent=fmt(clicks);$('level').textContent=level+1;
+ $('perclick').textContent='+'+fmt(valueAt(level))+' за клик';
+ $('buyAuto').disabled=autoOwned||coins<1000000;
+ $('buyAuto').textContent=autoOwned?'Куплен ✓':'Купить · 1M';
+ $('autoStatus').textContent=autoOwned?'Автокликер работает: '+cps+' кликов в секунду.':'Пока не куплен. После покупки выбери скорость кликов в секунду.';
+ $('cps').disabled=!autoOwned;$('cps').value=cps;$('cpsLabel').textContent=cps+' клик/сек';
+ const next=valueAt(level+1), cost=costAt(level);
+ $('nextInfo').textContent='Следующий уровень: +'+fmt(next)+' монет за клик';
+ $('buyUpgrade').textContent='Купить · '+fmt(cost);$('buyUpgrade').disabled=coins<cost;
+ const rem=500-(clicks%500||0);$('toMood').textContent=rem;
+ $('moodBar').style.width=((clicks%500)/500*100)+'%';
+ if(clicks>0&&clicks<=moodUntil){$('mood').textContent='Павел очень недоволен 😠';$('mood').style.color='var(--red)';}
+ else if(clicks%500>=400){$('mood').textContent='Павел начинает нервничать 😐';$('mood').style.color='var(--gold)';}
+ else{$('mood').textContent='Павел доволен 🤝';$('mood').style.color='var(--green)';}
+}
+function tap(e){
+ earnOneClick();
+ update();
+ saveGame();
+ const r=$('portraitWrap').getBoundingClientRect(),x=(e.clientX||r.left+r.width/2)-r.left,y=(e.clientY||r.top+r.height/2)-r.top;
+ const f=document.createElement('span');f.className='float';f.textContent='+'+fmt(valueAt(level));f.style.left=x+'px';f.style.top=y+'px';$('portraitWrap').appendChild(f);setTimeout(()=>f.remove(),800);
+ if(clicks%500===0){$('mood').animate([{transform:'scale(1)'},{transform:'scale(1.12)'},{transform:'scale(1)'}],{duration:450});}
+}
+$('portrait').addEventListener('pointerdown',e=>{e.preventDefault();tap(e)});
+$('buyUpgrade').onclick=()=>{let c=costAt(level);if(coins>=c){coins-=c;level++;update();saveGame();}};
+document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('.screen').forEach(x=>x.classList.toggle('active',x.id===b.dataset.tab));});
+const segments=[{name:'красный',prob:.5,mult:2,color:'#e45b6a',start:0,end:180},{name:'синий',prob:.3,mult:3,color:'#4b86e8',start:180,end:288},{name:'фиолетовый',prob:.15,mult:5,color:'#8b65d8',start:288,end:342},{name:'золотой',prob:.05,mult:10,color:'#d4a83f',start:342,end:360}];
+$('spin').onclick=()=>{
+ if(spinning)return;
+ const stake=Math.floor(Number($('stake').value));
+ if(!Number.isFinite(stake)||stake<1||stake>coins){$('result').textContent='Укажи ставку от 1 до '+fmt(coins)+' монет.';return;}
+ coins-=stake;spinning=true;$('spin').disabled=true;$('result').textContent='Колесо вращается…';update();
+ const roll=Math.random(),seg=roll<.5?segments[0]:roll<.8?segments[1]:roll<.95?segments[2]:segments[3];
+ const angle=(seg.start+Math.random()*(seg.end-seg.start));
+ const current=Number($('wheel').dataset.rot||0),base=((current%360)+360)%360;
+ // Pointer is at top; SVG sectors are clockwise from top.
+ const target=360-angle;
+ const rotation=current+(360*5)+((target-base+360)%360);
+ $('wheel').style.transform='rotate('+rotation+'deg)';$('wheel').dataset.rot=rotation;
+ setTimeout(()=>{const payout=stake*seg.mult;coins+=payout;spinning=false;$('spin').disabled=false;
+ $('result').textContent='Выпал '+seg.name+'! '+(seg.mult)+'× — выплата '+fmt(payout)+' монет.';
+ update();saveGame();},3300);
+};
+$('buyAuto').onclick=()=>{
+ if(!autoOwned&&coins>=1000000){coins-=1000000;autoOwned=true;update();saveGame();}
+};
+$('cps').addEventListener('input',e=>{
+ cps=Math.min(20,Math.max(1,Number(e.target.value)||1));
+ $('cpsLabel').textContent=cps+' клик/сек';saveGame();
+});
+setInterval(()=>{
+ if(!autoOwned)return;
+ autoAccumulator+=cps/10;
+ const count=Math.floor(autoAccumulator);autoAccumulator-=count;
+ if(count>0){for(let i=0;i<count;i++)earnOneClick();update();saveGame();}
+},100);
+if(window.Telegram&&window.Telegram.WebApp){
+ const tg=window.Telegram.WebApp;
+ tg.ready();tg.expand();
+ try{tg.setHeaderColor('#11131b');tg.setBackgroundColor('#11131b');}catch(e){}
+}
+update();
+</script>
+</body></html>
